@@ -22,7 +22,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// House Party Curling: fail early if the game page is not the curling game.
+// House Party Curling: fail early if the game page is not the curling game (title + canvas).
 import { readFileSync } from 'node:fs';
 const gameHtml = readFileSync(join(here, 'game', 'index.html'), 'utf8');
 if (!gameHtml.includes('House Party Curling') || !gameHtml.includes('<canvas')) throw new Error('game/index.html is not House Party Curling');
